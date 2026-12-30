@@ -1,0 +1,59 @@
+/* Colores del tema Cumbres de Zagtower. Sin nada externo: las fuentes van en fonts/ (OFL). */
+@font-face { font-family: Outfit; src: url(fonts/Outfit.ttf); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Figtree; src: url(fonts/Figtree.ttf); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --night: #1d1f42; --plum: #5b4c7c; --dusk: #d9877f; --glow: #f6c79a;
+  --ground: #242548; --mist: #f3f0f8; --berry: #8a3a68;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1.0625rem/1.6 Figtree, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2 { font-family: Outfit, system-ui, sans-serif; line-height: 1.15; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--glow); outline-offset: 4px; border-radius: 2px; }
+.wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.25rem; }
+.bar a { display: inline-block; padding-block: .5rem; }
+.bar .name { font: 600 1.125rem/1.2 Outfit, system-ui, sans-serif; text-decoration: none; }
+
+/* --- Portada --- */
+.home { background: var(--ground); color: #fff; }
+.scene { position: relative; overflow: hidden; min-height: 40rem; display: flex; flex-direction: column;
+  background: linear-gradient(var(--night), var(--plum) 52%, var(--dusk) 82%, var(--glow)); }
+.scene .hills { position: absolute; inset: auto 0 0; width: 100%; height: 15rem; }
+.scene .wrap { position: relative; }
+.stage { flex: 1; display: grid; grid-template-columns: 1fr minmax(0, 31rem); gap: 2rem; align-items: end; }
+.pitch { align-self: center; padding-block: 1rem 7rem; }
+.pitch h1 { font-size: clamp(3.25rem, 9vw, 6.25rem); font-weight: 600; letter-spacing: -.03em; line-height: 1; margin: 0 0 1.25rem; }
+.pitch p { font-size: 1.25rem; line-height: 1.5; max-width: 27rem; margin: 0 0 1rem; }
+.tower { display: block; width: 100%; height: auto; margin-bottom: 2.25rem; }
+.drop { animation: drop .5s .7s cubic-bezier(.5, 0, .9, .6) both; }
+@keyframes drop { from { transform: translate(34px, -92px); } 30% { transform: translate(0, -92px); } }
+@media (prefers-reduced-motion: reduce) { .drop { animation: none; } }
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; padding-block: 3rem 4rem; }
+.about h2 { font-size: 1.5rem; font-weight: 600; margin: 0 0 .5rem; }
+.about p { margin: 0 0 .75rem; max-width: 32rem; color: #dcd8ea; }
+.about a { color: var(--glow); }
+
+@media (max-width: 47rem) {
+  .stage { grid-template-columns: 1fr; gap: 0; }
+  .pitch { padding-block: 1.5rem 0; }
+  .pitch p { font-size: 1.125rem; }
+  .tower { max-width: 23rem; margin-inline: auto; }
+  .scene .hills { height: 11rem; }
+  .about { grid-template-columns: 1fr; padding-block: 2.25rem 3rem; }
+}
+
+/* --- Politica --- */
+.legal { background: var(--mist); color: var(--ground); }
+.legal header { background: var(--ground); color: #fff; }
+.legal main { width: min(100% - 2.5rem, 42rem); margin-inline: auto; padding-block: 2.5rem 4rem; }
+.legal h1 { font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 600; letter-spacing: -.02em; margin: 0 0 .5rem; }
+.legal h2 { font-size: 1.375rem; font-weight: 600; margin: 2.5rem 0 .5rem; }
+.legal p, .legal ul { margin: 0 0 1rem; }
+.legal ul { padding-left: 1.25rem; }
+.legal li { margin-bottom: .4rem; }
+.legal main a { color: var(--berry); overflow-wrap: anywhere; }
+.legal main a:focus-visible { outline-color: var(--berry); }
+.legal .date { color: #5b5878; }
